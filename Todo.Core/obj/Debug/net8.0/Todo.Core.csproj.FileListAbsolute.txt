@@ -9,3 +9,4 @@ C:\Users\Dmitry\source\repos\TodoSolution\Todo.Core\obj\Debug\net8.0\Todo.Core.d
 C:\Users\Dmitry\source\repos\TodoSolution\Todo.Core\obj\Debug\net8.0\refint\Todo.Core.dll
 C:\Users\Dmitry\source\repos\TodoSolution\Todo.Core\obj\Debug\net8.0\Todo.Core.pdb
 C:\Users\Dmitry\source\repos\TodoSolution\Todo.Core\obj\Debug\net8.0\ref\Todo.Core.dll
+C:\Users\Dmitry\source\repos\TodoSolution\Todo.Core\obj\Debug\net8.0\Todo.Core.sourcelink.json

@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using Xunit;
 using Todo.Core;
 using System.Linq;
+using System.IO;
+
 namespace Todo.Core.Tests
 {
     public class TodoListTests
@@ -35,6 +37,43 @@ namespace Todo.Core.Tests
             var found = list.Find("buy").ToList();
             Assert.Single(found);
             Assert.Equal("Buy milk", found[0].Title);
+        }
+
+        [Fact]
+        public void Save_CreatesJsonFile()
+        {
+            var list = new TodoList();
+            list.Add("Buy milk");
+            list.Add("Read book");
+
+            string path = "todos.json";
+
+            list.Save(path);
+
+            Assert.True(File.Exists(path));
+
+            File.Delete(path);
+        }
+
+        [Fact]
+        public void Load_RestoresTasksFromJson()
+        {
+            var originalList = new TodoList();
+            originalList.Add("Buy milk");
+            originalList.Add("Read book");
+
+            string path = "todos.json";
+
+            originalList.Save(path);
+
+            var loadedList = new TodoList();
+            loadedList.Load(path);
+
+            Assert.Equal(2, loadedList.Count);
+            Assert.Equal("Buy milk", loadedList.Items[0].Title);
+            Assert.Equal("Read book", loadedList.Items[1].Title);
+
+            File.Delete(path);
         }
     }
 }

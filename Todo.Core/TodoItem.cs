@@ -3,13 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace Todo.Core
 {
     public class TodoItem
     {
-        public Guid Id { get; } = Guid.NewGuid();
+        [JsonInclude]
+        public Guid Id { get; private set; } = Guid.NewGuid();
+
+        [JsonInclude]
         public string Title { get; private set; }
+
+        [JsonInclude]
         public bool IsDone { get; private set; }
         public TodoItem(string title)
         {
