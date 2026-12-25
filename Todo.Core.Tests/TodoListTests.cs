@@ -32,19 +32,19 @@ namespace Todo.Core.Tests
         public void Find_ReturnsMatches()
         {
             var list = new TodoList();
-            list.Add("Buy milk");
-            list.Add("Read book");
+            list.Add("Buy me a game");
+            list.Add("Break a leg");
             var found = list.Find("buy").ToList();
             Assert.Single(found);
-            Assert.Equal("Buy milk", found[0].Title);
+            Assert.Equal("Buy me a game", found[0].Title);
         }
 
         [Fact]
         public void Save_CreatesJsonFile()
         {
             var list = new TodoList();
-            list.Add("Buy milk");
-            list.Add("Read book");
+            list.Add("Buy me a game");
+            list.Add("Break a leg");
 
             string path = "todos.json";
 
@@ -59,8 +59,8 @@ namespace Todo.Core.Tests
         public void Load_RestoresTasksFromJson()
         {
             var originalList = new TodoList();
-            originalList.Add("Buy milk");
-            originalList.Add("Read book");
+            originalList.Add("Buy me a game");
+            originalList.Add("Break a leg");
 
             string path = "todos.json";
 
@@ -70,8 +70,8 @@ namespace Todo.Core.Tests
             loadedList.Load(path);
 
             Assert.Equal(2, loadedList.Count);
-            Assert.Equal("Buy milk", loadedList.Items[0].Title);
-            Assert.Equal("Read book", loadedList.Items[1].Title);
+            Assert.Equal("Buy me a game", loadedList.Items[0].Title);
+            Assert.Equal("Break a leg", loadedList.Items[1].Title);
 
             File.Delete(path);
         }

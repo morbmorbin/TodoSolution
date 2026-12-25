@@ -12,6 +12,7 @@ namespace Todo.Core
     {
         private readonly List<TodoItem> _items = new();
         public IReadOnlyList<TodoItem> Items => _items.AsReadOnly();
+
         public TodoItem Add(string title)
         {
             var item = new TodoItem(title);
@@ -19,9 +20,9 @@ namespace Todo.Core
             return item;
         }
         public bool Remove(Guid id) => _items.RemoveAll(i => i.Id == id) > 0;
-        public IEnumerable<TodoItem> Find(string substring) =>
-        _items.Where(i => i.Title.Contains(substring ?? string.Empty,
+        public IEnumerable<TodoItem> Find(string substring) => _items.Where(i => i.Title.Contains(substring ?? string.Empty,
        StringComparison.OrdinalIgnoreCase));
+
         public int Count => _items.Count;
 
         public void Save(string path)
